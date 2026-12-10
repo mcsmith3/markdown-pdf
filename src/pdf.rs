@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::fs::File;
 use std::io::Read;
 use std::path::{Path, PathBuf};
-use std::sync::{LazyLock, OnceLock};
+use std::sync::{LazyLock, Mutex, OnceLock};
 
 use typst::diag::{FileError, FileResult, SourceDiagnostic};
 use typst::foundations::{Bytes, Datetime};
@@ -63,7 +63,24 @@ fn needs_system_fonts(doc: &Document, opts: &Options) -> bool {
             .chain(doc.title.as_deref())
             .chain(doc.author.as_deref())
             .chain(doc.date.as_deref())
-            .any(|s| s.chars().any(|c| c as u32 > 0x024f))
+            .any(|s| s.chars().any(|c| c as u32 > 0x024f && !base_covers(c)))
+}
+
+/// Whether one of the embedded fonts has a glyph for `c`. Dashes, curly quotes, arrows and the
+/// like are there, so ordinary prose never pays for the system font scan (seconds on a machine
+/// with many fonts); only scripts and emoji the embedded fonts lack do. Answers are remembered.
+fn base_covers(c: char) -> bool {
+    static SEEN: LazyLock<Mutex<HashMap<char, bool>>> = LazyLock::new(Default::default);
+    if c.is_whitespace() || c.is_control() {
+        return true;
+    }
+    let mut seen = SEEN.lock().unwrap_or_else(|e| e.into_inner());
+    *seen.entry(c).or_insert_with(|| {
+        let store = fonts(false);
+        (0..)
+            .map_while(|i| store.font(i))
+            .any(|font| font.info().coverage.contains(c as u32))
+    })
 }
 
 fn wrap_code_lines(body: &str, opts: &Options) -> String {
@@ -282,13 +299,14 @@ fn preamble(doc: &Document, fonts: &FontStore, opts: &Options) -> String {
 #set document(title: {title}, author: {author})
 #set page(paper: "{}", margin: {}mm, {footer})
 #set text(font: ({}, "Libertinus Serif", "New Computer Modern", "DejaVu Sans Mono"), size: {}pt, lang: "en")
-#set par(justify: false, leading: 0.72em, spacing: 0.95em, first-line-indent: 0pt)
+#set par(justify: false, leading: 0.72em, spacing: 1.1em, first-line-indent: 0pt)
 #set heading(numbering: none)
 #show heading: it => {{
   set text(weight: "semibold", fill: rgb("#202a38"))
-  block(above: 1.35em, below: 0.55em)[
-    #it
-    #if it.level <= 2 {{ line(length: 100%, stroke: 0.5pt + rgb("#dce2e8")) }}
+  block(above: 1.6em, below: 0.9em, sticky: true)[
+    #if it.level <= 2 {{
+      stack(spacing: 0.45em, it, line(length: 100%, stroke: 0.5pt + rgb("#dce2e8")))
+    }} else {{ it }}
   ]
 }}
 #show link: set text(fill: rgb("#1769aa"))
