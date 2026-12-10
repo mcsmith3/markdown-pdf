@@ -17,7 +17,9 @@ pub struct Assets {
 
 impl Assets {
     pub fn new(base_dir: Option<&Path>) -> Assets {
-        Assets { base_dir: base_dir.map(Path::to_path_buf) }
+        Assets {
+            base_dir: base_dir.map(Path::to_path_buf),
+        }
     }
 
     /// `url` is an image's URL as the Markdown has it, percent-decoded: a path relative to

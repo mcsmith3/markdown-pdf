@@ -40,5 +40,8 @@ pub fn markdown_to_typst(
         }
         typst.push_str("\n\n");
     }
-    Document { typst, ..Document::default() }
+    Document {
+        typst,
+        ..Document::default()
+    }
 }

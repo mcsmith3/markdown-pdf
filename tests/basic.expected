@@ -1,21 +1,109 @@
-mcsmith3/markdown-pdf state=idle pid=0 cmds=markdown-pdf.say,markdown-pdf.upper,markdown-pdf.greet confined=0
-side=left prio=0 owner=mcsmith3/markdown-pdf item=hello text=$(play) Hello tooltip=Greet from the status bar command=greet shown=1 at=X,Y,W,H
+mcsmith3/markdown-pdf state=idle pid=0 cmds=markdown-pdf.export,markdown-pdf.export_as confined=0
+ctrl+alt+p export source=ext:mcsmith3/markdown-pdf rank=3 when=editorFocus && (resourceExt in '.md .markdown .mdown .mkd' || resourceLang == Markdown) state=active
+# Notes
+Current text.
+Unsaved change
+<eod>
 ext=markdown-pdf state=running
-toast=Hello from an extension
-HELLO WORLD
-SECOND LINE
+note=1 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+Cut
+Copy
+Paste
+Select All
+Toggle Comment
+Go to File
+-
+Markdown: Export to PDF [mcsmith3/markdown-pdf]
+Markdown: Export to PDF As… [mcsmith3/markdown-pdf]
+note=1 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=2 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=1 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=2 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=3 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+quick 1 title=Export PDF as step=0/0 mode=input flags=0 seq=0 waiting=0 focus=1 field=WORK/proj/notes.pdf
+note=1 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=2 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=3 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=4 sev=info buttons= msg=Exported custom.pdf detail=WORK/proj
+note=1 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=2 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=3 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=4 sev=info buttons= msg=Exported custom.pdf detail=WORK/proj
+note=5 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+Markdown PDF 0.1.0 on
+pinned=0
+can: read the files you have open, read and change the files in your project
+held=1
+setting paper=letter
+setting margin=20
+setting font_size=11
+setting font=
+setting toc=no
+setting page_numbers=yes
+note=1 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=2 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=3 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=4 sev=info buttons= msg=Exported custom.pdf detail=WORK/proj
+note=5 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=6 sev=info buttons= msg=Exported outside.pdf detail=Saved in WORK/state/rhun/extensions/mcsmith3--markdown-pdf/exports (project write unavailable)
+note=1 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=2 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=3 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=4 sev=info buttons= msg=Exported custom.pdf detail=WORK/proj
+note=5 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=6 sev=info buttons= msg=Exported outside.pdf detail=Saved in WORK/state/rhun/extensions/mcsmith3--markdown-pdf/exports (project write unavailable)
+note=7 sev=warning buttons= msg=Open a Markdown document to export.
+tabs=5 active=untitled line=1 col=1 sel=0 dirty=0 lang=none focus=0 theme=rhun-dark
 
 <eod>
-hello world
-second line
-
-<eod>
-toast=Hello, you (from palette)
-toast=Hello, world (from key)
-toast=Hello, the editor at line 3 (from menu)
-toast=Hello, the status bar (from ref)
-# a note
-# more
-
-<eod>
-mcsmith3/markdown-pdf state=running pid=PID cmds=markdown-pdf.say,markdown-pdf.upper,markdown-pdf.greet confined=1
+field=language
+> Change Language Mode
+  Cancel Language Query
+field=Markdown
+> Markdown
+tabs=5 active=untitled line=1 col=1 sel=0 dirty=0 lang=Markdown focus=0 theme=rhun-dark
+note=1 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=2 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=3 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=4 sev=info buttons= msg=Exported custom.pdf detail=WORK/proj
+note=5 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=6 sev=info buttons= msg=Exported outside.pdf detail=Saved in WORK/state/rhun/extensions/mcsmith3--markdown-pdf/exports (project write unavailable)
+note=7 sev=warning buttons= msg=Open a Markdown document to export.
+note=8 sev=info buttons= msg=Exported Untitled.pdf detail=Saved in WORK/state/rhun/extensions/mcsmith3--markdown-pdf/exports (project write unavailable)
+New File
+New Folder
+Rename
+Delete
+Copy Path
+Open in File Manager
+-
+Add to Chat
+-
+Markdown: Export to PDF [mcsmith3/markdown-pdf]
+Markdown: Export to PDF As… [mcsmith3/markdown-pdf]
+note=1 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=2 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=3 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=4 sev=info buttons= msg=Exported custom.pdf detail=WORK/proj
+note=5 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=6 sev=info buttons= msg=Exported outside.pdf detail=Saved in WORK/state/rhun/extensions/mcsmith3--markdown-pdf/exports (project write unavailable)
+note=7 sev=warning buttons= msg=Open a Markdown document to export.
+note=8 sev=info buttons= msg=Exported Untitled.pdf detail=Saved in WORK/state/rhun/extensions/mcsmith3--markdown-pdf/exports (project write unavailable)
+note=9 sev=info buttons= msg=Exported unopened.pdf detail=WORK/proj
+Pin Tab
+-
+Close Tab
+Close All Tabs
+-
+Markdown: Export to PDF [mcsmith3/markdown-pdf]
+Markdown: Export to PDF As… [mcsmith3/markdown-pdf]
+note=1 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=2 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=3 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=4 sev=info buttons= msg=Exported custom.pdf detail=WORK/proj
+note=5 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj
+note=6 sev=info buttons= msg=Exported outside.pdf detail=Saved in WORK/state/rhun/extensions/mcsmith3--markdown-pdf/exports (project write unavailable)
+note=7 sev=warning buttons= msg=Open a Markdown document to export.
+note=8 sev=info buttons= msg=Exported Untitled.pdf detail=Saved in WORK/state/rhun/extensions/mcsmith3--markdown-pdf/exports (project write unavailable)
+note=9 sev=info buttons= msg=Exported unopened.pdf detail=WORK/proj
+note=10 sev=info buttons= msg=Exported notes.pdf detail=WORK/proj

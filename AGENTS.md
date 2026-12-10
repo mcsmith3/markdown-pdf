@@ -17,12 +17,14 @@ there is no in-process API. These are the instructions for a coding agent workin
 ## Layout
 | Path | What |
 | --- | --- |
-| `extension.ini` | the manifest: `name` and `owner` equal this repository's; commands, `[keys]`, `[menu.LOCATION]`, `[status]`, `[language.NAME]`, `[subscribe]`, `[provides]`, `[needs]`, `[settings]` |
-| `src/main.rs` | the `Handler`: `ready`, `event`, `invoke` (each run with `from` and its body; `command` without command-args), `command`, `setting`, `view`, `complete`, `signature`, `definition`, `references`, `symbols`, `actions`, `action`, `rename`, `format`, `bye` |
-| `tests/run.sh`, `tests/basic.txt`, `tests/basic.expected` | the headless test: rhun runs `basic.txt`, its output must equal `basic.expected` |
-| `tests/check.sh` | the conformance checker against the built extension |
-| `tests/layout.sh` | what ships: copies everything but the source, tests and build files into the extension folder (the tests and the release use it); a new source folder goes on its list |
-| `.github/workflows/ci.yml`, `release.yml` | tests on push; a `vX.Y.Z` tag publishes the release |
+| `extension.ini` | command, key, menu, setting, subscription and permission declarations |
+| `src/main.rs` | rhun handler, prompts, export jobs and atomic file output |
+| `src/lib.rs`, `src/options.rs`, `src/render.rs` | renderer API and options |
+| `src/convert.rs`, `src/convert/` | Markdown to Typst conversion |
+| `src/pdf.rs`, `src/pdf/`, `src/fonts/` | Typst compilation and embedded fonts |
+| `tests/run.sh`, `tests/basic.txt`, `tests/basic.expected` | isolated headless rhun test |
+| `tests/check.sh`, `tests/layout.sh` | conformance checker and release package layout |
+| `.github/workflows/ci.yml`, `release.yml` | CI and tagged releases |
 
 ## Loop
 1. `cargo clippy --all-targets -- -D warnings && cargo test`

@@ -23,6 +23,8 @@ for f in *; do
     esac
     cp -R "$f" "$dest/"
 done
+# The font files are compiled into the binary, but their license must accompany it.
+cp src/fonts/LICENSE-SourceSans3.md "$dest/LICENSE-SourceSans3.md"
 links=$(find "$dest" -type l)
 if [ -n "$links" ]; then
     echo "rhun refuses an extension archive with links; copy the files instead:" >&2

@@ -1,41 +1,79 @@
-# Run with: rhun PROJECT --headless 1000x600 --extensions DIR --script tests/basic.txt
-# where DIR/mcsmith3/markdown-pdf holds extension.ini and bin/ (tests/run.sh sets that up).
-# Every print-* line's output is compared by tests/run.sh with tests/basic.expected.
+# Each print line is compared with basic.expected by run.sh.
 wait 100
 print-extensions
-# the [status] item shows before the program runs
-print-status
-open proj/sample.txt
-cmd markdown-pdf.say
+print-keys markdown-pdf
+print-contrib-problems mcsmith3/markdown-pdf
+open PROJ/notes.md
+key ctrl+End
+type Unsaved change
+print-doc
+cmd markdown-pdf.export
 wait-ext markdown-pdf running
 wait 300
-print-toast
-cmd markdown-pdf.upper
-wait 400
-print-doc
-cmd undo
-print-doc
-# greet from the palette, then from its chord in [keys], which passes "world"
-cmd markdown-pdf.greet
 wait 300
-print-toast
-key ctrl+k
-key ctrl+h
-wait 300
-print-toast
-# the editor's context menu has the [menu.editor] item for a .txt file
+print-notes
 click 500 200 right
-menu-pick Greet
+print-menu
+menu-pick Markdown: Export to PDF
 wait 300
-print-toast
-# a click on the status item (tests/run.sh puts its place here) runs greet with its arguments
-click STATUS
 wait 300
-print-toast
-# [language.Shell]: Enter on a comment line continues the comment
-open proj/notes.sh
-key End
+print-notes
+key ctrl+alt+p
+wait 300
+wait 300
+print-notes
+cmd markdown-pdf.export_as
+wait 300
+print-quick
+key ctrl+a
+type custom
 key Return
-type more
+wait 300
+wait 300
+print-notes
+ext-setting markdown-pdf paper letter
+cmd markdown-pdf.export
+wait 300
+wait 300
+print-notes
+ext-page markdown-pdf
+print-ext-page
+open OUTSIDE
+cmd markdown-pdf.export
+wait 300
+wait 300
+print-notes
+open PROJ/plain.txt
+cmd markdown-pdf.export
+wait 300
+print-notes
+cmd new_file
+print-state
 print-doc
-print-extensions
+cmd command_palette
+type language
+print-palette
+key Return
+type Markdown
+print-palette
+key Return
+print-state
+type # Untitled note
+cmd markdown-pdf.export
+wait 300
+wait 300
+print-notes
+cmd toggle_sidebar
+wait 300
+click 100 205 right
+print-menu
+menu-pick Markdown: Export to PDF
+wait 300
+wait 300
+print-notes
+click 300 60 right
+print-menu
+menu-pick Markdown: Export to PDF
+wait 300
+wait 300
+print-notes

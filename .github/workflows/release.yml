@@ -18,8 +18,6 @@ jobs:
           - { target: linux-x86_64, os: ubuntu-latest, rust: x86_64-unknown-linux-musl }
           - { target: macos-arm64, os: macos-latest, rust: aarch64-apple-darwin }
           - { target: windows-x64, os: windows-latest, rust: x86_64-pc-windows-msvc }
-          # the WebAssembly module, packed when the manifest names run.wasm32-wasip1
-          - { target: wasm32-wasip1, os: ubuntu-latest, rust: wasm32-wasip1 }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -36,11 +34,7 @@ jobs:
           name=$(sed -n 's/^name *= *//p' extension.ini | head -1)
           exe=""; if [ "${{ matrix.target }}" = windows-x64 ]; then exe=.exe; fi
           mkdir -p out
-          if [ "${{ matrix.target }}" = wasm32-wasip1 ]; then
-            cp "target/wasm32-wasip1/release/$name.wasm" out/module.wasm
-          else
-            cp "target/${{ matrix.rust }}/release/$name$exe" "out/$name-${{ matrix.target }}$exe"
-          fi
+          cp "target/${{ matrix.rust }}/release/$name$exe" "out/$name-${{ matrix.target }}$exe"
       - uses: actions/upload-artifact@v4
         with:
           name: bin-${{ matrix.target }}
@@ -62,9 +56,7 @@ jobs:
           name=$(sed -n 's/^name *= *//p' extension.ini | head -1)
           bins=$RUNNER_TEMP/bins
           mkdir -p dist
-          # native binaries for the targets the manifest names; the module (run.wasm32-wasip1),
-          # when it names one, in every archive
-          module=$(sed -n 's/^run\.wasm32-wasip1 *= *//p' extension.ini | head -1)
+          # Native binaries for the targets the manifest names.
           for t in linux-x86_64 macos-arm64 windows-x64; do
             stage=$(mktemp -d)
             # the extension's files (tests/layout.sh: all but the source, tests and build files),
@@ -75,7 +67,6 @@ jobs:
               cp "$bins/bin-$t/"* "$stage/bin/"
               chmod +x "$stage/bin/"*
             fi
-            if [ -n "$module" ]; then mkdir -p "$stage/$(dirname "$module")"; cp "$bins/bin-wasm32-wasip1/module.wasm" "$stage/$module"; fi
             tar -czf "dist/$name-$t.tar.gz" -C "$stage" .
           done
           (cd dist && sha256sum *.tar.gz > sha256sums.txt)
