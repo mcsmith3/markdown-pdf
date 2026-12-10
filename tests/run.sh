@@ -15,7 +15,7 @@ trap 'rm -rf "$work"' EXIT
 dir=$work/exts/$owner/$name
 mkdir -p "$dir/bin" "$work/proj" "$work/config/rhun" "$work/state" "$work/tmp"
 sh tests/layout.sh "$dir"
-cargo build --offline --quiet
+cargo build --quiet
 cp "target/debug/$name" "$dir/bin/$name-$target"
 printf '# Notes\nCurrent text.\n' > "$work/proj/notes.md"
 printf '# Outside\n' > "$work/outside.md"
