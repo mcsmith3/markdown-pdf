@@ -13,6 +13,7 @@ permissions:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { target: linux-x86_64, os: ubuntu-latest, rust: x86_64-unknown-linux-musl }
@@ -22,6 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup target add ${{ matrix.rust }}
+      # Typst's dependencies compile a little C (stacker/psm): the musl target needs musl-gcc
+      - if: matrix.target == 'linux-x86_64'
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
       - name: Build
         shell: bash
         env:
