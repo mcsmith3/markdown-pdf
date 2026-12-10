@@ -1,0 +1,22 @@
+[package]
+name = "markdown-pdf"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+# Protocol 1.1 (keys, menus, status items, commands with arguments) comes with rhun-ext 1.4.0.
+rhun-ext = { git = "https://github.com/rhun-editor/extension-protocol", tag = "rust-v1.4.2" }
+# Markdown -> Typst markup (src/convert.rs)
+pulldown-cmark = { version = "0.13", default-features = false }
+# Typst markup -> PDF (src/pdf.rs): the compiler, the exporter, embedded and system fonts
+typst = "0.15.1"
+typst-pdf = "0.15.1"
+typst-kit = { version = "0.15.1", features = ["embedded-fonts", "scan-fonts"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"

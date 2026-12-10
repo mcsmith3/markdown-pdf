@@ -1,0 +1,21 @@
+mcsmith3/markdown-pdf state=idle pid=0 cmds=markdown-pdf.say,markdown-pdf.upper,markdown-pdf.greet confined=0
+side=left prio=0 owner=mcsmith3/markdown-pdf item=hello text=$(play) Hello tooltip=Greet from the status bar command=greet shown=1 at=X,Y,W,H
+ext=markdown-pdf state=running
+toast=Hello from an extension
+HELLO WORLD
+SECOND LINE
+
+<eod>
+hello world
+second line
+
+<eod>
+toast=Hello, you (from palette)
+toast=Hello, world (from key)
+toast=Hello, the editor at line 3 (from menu)
+toast=Hello, the status bar (from ref)
+# a note
+# more
+
+<eod>
+mcsmith3/markdown-pdf state=running pid=PID cmds=markdown-pdf.say,markdown-pdf.upper,markdown-pdf.greet confined=1
