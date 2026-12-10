@@ -150,12 +150,20 @@ impl Assets {
             if !path.starts_with('/') {
                 return None;
             }
-            PathBuf::from(path)
+            // file:///C:/dir/a.png names C:/dir/a.png on Windows
+            let drive = path.as_bytes().get(1).is_some_and(u8::is_ascii_alphabetic)
+                && path.as_bytes().get(2) == Some(&b':');
+            PathBuf::from(if cfg!(windows) && drive {
+                &path[1..]
+            } else {
+                path
+            })
         } else {
             // Reject URI schemes, including data and remote URLs, without treating a colon in
             // an ordinary file name as a scheme.
+            // A single letter before the colon is a Windows drive (C:\dir\a.png), not a scheme.
             if url.split_once(':').is_some_and(|(scheme, _)| {
-                !scheme.is_empty()
+                scheme.len() > 1
                     && scheme
                         .chars()
                         .all(|c| c.is_ascii_alphanumeric() || matches!(c, '+' | '-' | '.'))
