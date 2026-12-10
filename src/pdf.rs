@@ -452,11 +452,18 @@ mod tests {
         assert!(assets.resolve_image("icon.xyz").unwrap().ends_with(".svg"));
         let absolute = dir.join("icon.xyz");
         assert!(assets.resolve_image(absolute.to_str().unwrap()).is_some());
+        // /dir/icon.xyz on Unix, /C:/dir/icon.xyz on Windows
+        let url_path = absolute.to_str().unwrap().replace('\\', "/");
+        let url_path = if url_path.starts_with('/') {
+            url_path
+        } else {
+            format!("/{url_path}")
+        };
         assert!(assets
-            .resolve_image(&format!("file://{}", absolute.display()))
+            .resolve_image(&format!("file://{url_path}"))
             .is_some());
         assert!(assets
-            .resolve_image(&format!("file://localhost{}", absolute.display()))
+            .resolve_image(&format!("file://localhost{url_path}"))
             .is_some());
         let oversized = dir.join("large.png");
         std::fs::File::create(&oversized)
@@ -491,7 +498,7 @@ mod tests {
             let bytes = compile(&doc, &Assets::new(None), &opts).unwrap();
             assert!(bytes.starts_with(b"%PDF-"));
             if paper == Paper::A4 {
-                std::fs::write("/tmp/markdown-pdf-smoke.pdf", bytes).unwrap();
+                std::fs::write(std::env::temp_dir().join("markdown-pdf-smoke.pdf"), bytes).unwrap();
             }
         }
         let extreme = Options {
@@ -555,7 +562,7 @@ mod tests {
         .unwrap();
         eprintln!("stress compile: {:?}", started.elapsed());
         assert!(bytes.starts_with(b"%PDF-"));
-        std::fs::write("/tmp/markdown-pdf-stress.pdf", bytes).unwrap();
+        std::fs::write(std::env::temp_dir().join("markdown-pdf-stress.pdf"), bytes).unwrap();
     }
 
     #[test]
